@@ -50,8 +50,8 @@ export function HomeHero({ locale }: { locale: SiteLocale }) {
     unoptimized: true,
     loading: "eager",
     fetchPriority: "high",
-    className: `absolute inset-0 h-full w-full object-cover object-[center_30%] sm:object-center lg:object-center ${
-      isRTL ? "" : "md:[transform:scaleX(-1)]"
+    className: `absolute inset-0 h-full w-full object-cover object-[center_30%] sm:object-center lg:object-top ${
+      isRTL ? "" : " "
     }`,
   }).props;
 

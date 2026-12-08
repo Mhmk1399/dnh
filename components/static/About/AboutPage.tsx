@@ -262,10 +262,12 @@ function Hero({
         src: "/assets/images/about-hero-desktop.png",
         mobileSrc: "/assets/images/about-hero-mobile.png",
         alt: imageAlt[locale].hero,
+        mirrorOnDesktop: locale === "en",
         objectPosition: "center",
         mobileObjectPosition: "top",
       }}
       mediaMode="background"
+      mobilePortraitOverlay
     />
   );
 }
@@ -681,7 +683,7 @@ function Founder({
       <div className="dnh-site-shell grid items-center gap-12 lg:grid-cols-[.9fr_1.1fr] lg:gap-16">
         <figure className="relative aspect-[4/5] overflow-hidden bg-[#032f3f]">
           <Image
-            src="/assets/images/doctor.webp"
+            src="/assets/images/mobile.webp"
             alt={imageAlt[locale].founder}
             fill
             sizes="(max-width: 1024px) 100vw, 44vw"

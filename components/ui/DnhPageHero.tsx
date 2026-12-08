@@ -5,6 +5,7 @@ import { ChevronDown } from "lucide-react";
 import { getImageProps } from "next/image";
 
 import { ActionButton } from "@/components/ui/ActionButton";
+import styles from "./DnhPageHero.module.css";
 
 export type DnhPageHeroParagraph = {
   id: string;
@@ -24,6 +25,7 @@ export type DnhPageHeroMedia = {
   alt: string;
   objectPosition?: string;
   mobileObjectPosition?: string;
+  mirrorOnDesktop?: boolean;
 };
 
 type DnhPageHeroProps = {
@@ -38,6 +40,7 @@ type DnhPageHeroProps = {
   /** Optional for editorial pages without a dedicated hero image. */
   media?: DnhPageHeroMedia;
   mediaMode?: "side" | "background";
+  mobilePortraitOverlay?: boolean;
   expandLabel?: string;
   collapseLabel?: string;
   headingId?: string;
@@ -232,6 +235,7 @@ export function DnhPageHero({
   ctas,
   media,
   mediaMode = "side",
+  mobilePortraitOverlay = false,
   expandLabel,
   collapseLabel,
   headingId = `${id}-heading`,
@@ -239,6 +243,7 @@ export function DnhPageHero({
 }: DnhPageHeroProps) {
   const rtl = direction === "rtl";
   const resolvedMode = media?.src ? mediaMode : "background";
+  const portraitOverlay = mobilePortraitOverlay && resolvedMode === "background" && Boolean(media?.src);
   const resolvedExpandLabel =
     expandLabel ?? (rtl ? "مشاهده توضیحات کامل" : "Read more");
   const resolvedCollapseLabel =
@@ -255,7 +260,7 @@ export function DnhPageHero({
             : "(max-width: 1023px) calc(100vw - 24px), 47vw",
         loading: "eager",
         fetchPriority: "high",
-        className: "absolute inset-0 block h-full w-full object-cover",
+        className: `absolute inset-0 block h-full w-full object-cover${media.mirrorOnDesktop ? " lg:scale-x-[-1]" : ""}`,
         style: { objectPosition: media.objectPosition ?? "center" },
       }).props
     : null;
@@ -279,7 +284,9 @@ export function DnhPageHero({
 
   const renderImage = () =>
     desktopImage && (
-      <picture className="absolute inset-0 block h-full w-full">
+      <picture
+        className={`absolute inset-0 block h-full w-full ${portraitOverlay ? styles.portrait : ""}`}
+      >
         {mobileImage && (
           <source
             media="(max-width: 767px)"
@@ -328,7 +335,7 @@ export function DnhPageHero({
       dir={direction}
       lang={lang}
       aria-labelledby={headingId}
-      className="relative isolate overflow-hidden border-b border-white/10 bg-brand-secondary text-white"
+      className={`relative isolate overflow-hidden border-b border-white/10 bg-brand-secondary text-white ${portraitOverlay ? styles.portraitHero : ""}`}
     >
       {desktopImage &&
         (mobileImage ? (
@@ -373,10 +380,12 @@ export function DnhPageHero({
           )}
           {desktopImage && (
             <>
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(9,22,36,.63),rgba(9,22,36,.89))] lg:hidden"
-              />
+              {!portraitOverlay && (
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(9,22,36,.63),rgba(9,22,36,.89))] lg:hidden"
+                />
+              )}
               <div
                 aria-hidden="true"
                 className="absolute inset-0 hidden lg:block"
@@ -395,7 +404,7 @@ export function DnhPageHero({
             compact
               ? "min-h-[470px] sm:min-h-[500px] lg:min-h-[530px] lg:pb-16"
               : "min-h-svh lg:pb-[clamp(4rem,8svh,7rem)]"
-          }`}
+          } ${portraitOverlay ? styles.portraitCopy : ""}`}
         >
           <div className="w-full min-w-0 lg:max-w-[68%]">
             {content}

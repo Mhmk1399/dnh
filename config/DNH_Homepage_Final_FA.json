@@ -42,8 +42,8 @@
       ],
       "trust_line": "تصمیم‌گیری از شناخت مسئله آغاز می‌شود، نه وعده سود.",
       "media": {
-        "src": "/assets/images/doctor-hero-lcp.avif",
-        "mobile_src": "/assets/images/doctor-mobile-lcp.avif",
+        "src": "/assets/images/persian.webp",
+        "mobile_src": "/assets/images/mobile.webp",
         "alt": "دکتر نسیم محمدحسنی، مشاور مالی راهبردی و معمار ثروت",
         "width": 1920,
         "height": 1080
@@ -472,8 +472,8 @@
         }
       ],
       "media": {
-        "src": "/assets/images/doctor.webp",
-        "mobile_src": "/assets/images/doctor.webp",
+        "src": "/assets/images/mobile.webp",
+        "mobile_src": "/assets/images/mobile.webp",
         "alt": "دکتر نسیم محمدحسنی، بنیان‌گذار چارچوب DNH",
         "width": 960,
         "height": 1200

@@ -1,0 +1,15 @@
+@media (width < 64rem) {
+  .portraitHero {
+    --portrait-height: min(160vw, 46rem);
+  }
+
+  .portrait {
+    height: var(--portrait-height);
+    mask-image: linear-gradient(to bottom, black 0% 57%, rgb(0 0 0 / 82%) 68%, rgb(0 0 0 / 40%) 81%, transparent 100%);
+  }
+
+  .portraitCopy {
+    min-height: 0;
+    padding-block-start: calc(var(--portrait-height) * 0.72);
+  }
+}

@@ -42,8 +42,8 @@
       ],
       "trust_line": "Sound decisions begin with understanding the issue, not with promises of returns.",
       "media": {
-        "src": "/assets/images/doctor-hero-lcp.avif",
-        "mobile_src": "/assets/images/doctor-mobile-lcp.avif",
+        "src": "/assets/images/english.webp",
+        "mobile_src": "/assets/images/mobile.webp",
         "alt": "Dr Nasim Mohammadhassani, strategic financial adviser and wealth architect",
         "width": 1920,
         "height": 1080
@@ -484,8 +484,8 @@
         }
       ],
       "media": {
-        "src": "/assets/images/doctor.webp",
-        "mobile_src": "/assets/images/doctor.webp",
+        "src": "/assets/images/mobile.webp",
+        "mobile_src": "/assets/images/mobile.webp",
         "alt": "Dr Nasim Mohammadhassani, founder of the DNH framework",
         "width": 960,
         "height": 1200
