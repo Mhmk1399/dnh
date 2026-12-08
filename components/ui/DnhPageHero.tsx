@@ -310,10 +310,10 @@ export function DnhPageHero({
         </p>
         <h1
           id={headingId}
-          className={`mt-5 max-w-[26ch] text-pretty font-black [overflow-wrap:break-word] ${
+          className={`mt-5 max-w-[40ch] text-pretty font-black [overflow-wrap:break-word] ${
             compact
-              ? "text-[clamp(1.85rem,4.5vw,3.25rem)]"
-              : "text-[clamp(1.85rem,5vw,3.4rem)]"
+              ? "text-[clamp(1.85rem,4.5vw,2.5rem)]"
+              : "text-[clamp(1.85rem,5vw,2.5rem)]"
           } ${rtl ? "leading-[1.5]" : "leading-[1.17] tracking-[-.025em]"}`}
         >
           <HighlightedHeading heading={heading} highlight={headingHighlight} />

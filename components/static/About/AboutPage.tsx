@@ -11,6 +11,7 @@ import {
 import { ActionButton } from "@/components/ui/ActionButton";
 import { DnhPageHero } from "@/components/ui/DnhPageHero";
 import { PageSectionIndex } from "@/components/static/reviewed-pages/PageSectionIndex";
+import { getHomepageHero } from "@/lib/homepage-content";
 import type { SiteLocale } from "@/lib/site-language";
 
 type CTA = { label: string; type: string };
@@ -66,7 +67,6 @@ type AboutContent = {
 
 const imageAlt = {
   fa: {
-    hero: "دکتر نسیم محمدحسنی در فضای حرفه‌ای DNH",
     architecture: "تصویری از هوشمندی مالی و ساختار یکپارچه تصمیم",
     scenario: "تصویری از تحلیل سناریو، ریسک و افق زمانی",
     portfolio: "تصویری از تحلیل ساختار پرتفوی و تصمیم مالی",
@@ -74,7 +74,6 @@ const imageAlt = {
     founder: "دکتر نسیم محمدحسنی، بنیان‌گذار DNH",
   },
   en: {
-    hero: "Dr. Nasim Mohammadhassani in the DNH professional environment",
     architecture: "Financial intelligence and integrated decision structure",
     scenario: "Scenario, risk and time-horizon analysis",
     portfolio: "Portfolio structure and financial decision analysis",
@@ -239,6 +238,9 @@ function Hero({
   isRTL: boolean;
 }) {
   const words = section.heading.trim().split(/\s+/);
+  const media = getHomepageHero(locale)?.media;
+  const mobileSrc = media?.mobile_src?.trim();
+  const src = media?.src?.trim() || mobileSrc;
 
   return (
     <DnhPageHero
@@ -258,14 +260,7 @@ function Hero({
         type: index === 0 ? "primary" : "secondary",
         href: sectionRoutes[section.id]?.[index] ?? "/contact",
       }))}
-      media={{
-        src: "/assets/images/about-hero-desktop.png",
-        mobileSrc: "/assets/images/about-hero-mobile.png",
-        alt: imageAlt[locale].hero,
-        mirrorOnDesktop: locale === "en",
-        objectPosition: "center",
-        mobileObjectPosition: "top",
-      }}
+      media={media && src ? { src, mobileSrc, alt: media.alt, objectPosition: "top" } : undefined}
       mediaMode="background"
       mobilePortraitOverlay
     />

@@ -1,7 +1,7 @@
 import { getImageProps } from "next/image";
 
 import { ActionButton } from "@/components/ui/ActionButton";
-import { getHomepageContent } from "@/lib/homepage-content";
+import { getHomepageHero } from "@/lib/homepage-content";
 import { SITE_LANGUAGES, type SiteLocale } from "@/lib/site-language";
 import { HomeHeroDescription } from "./HomeHeroDescription";
 
@@ -31,9 +31,7 @@ type HeroContent = {
 export function HomeHero({ locale }: { locale: SiteLocale }) {
   const { direction, languageTag } = SITE_LANGUAGES[locale];
   const isRTL = direction === "rtl";
-  const hero = getHomepageContent(locale).sections.find(
-    (section) => section.id === "hero" && section.type === "hero",
-  ) as HeroContent | undefined;
+  const hero = getHomepageHero(locale) as HeroContent | undefined;
 
   if (!hero) return null;
 
@@ -50,9 +48,7 @@ export function HomeHero({ locale }: { locale: SiteLocale }) {
     unoptimized: true,
     loading: "eager",
     fetchPriority: "high",
-    className: `absolute inset-0 h-full w-full object-cover object-[center_30%] sm:object-center lg:object-top ${
-      isRTL ? "" : " "
-    }`,
+    className: "absolute inset-0 h-full w-full object-cover object-[center_30%] sm:object-center lg:object-top",
   }).props;
 
   const desktopScrim = `
@@ -75,7 +71,7 @@ export function HomeHero({ locale }: { locale: SiteLocale }) {
       dir={direction}
       lang={languageTag}
       aria-labelledby="home-hero-heading"
-      className="relative isolate overflow-hidden h-screen border-b border-line   text-[var(--dnh-text-on-brand)]"
+      className="relative isolate overflow-hidden h-screen border-b border-line lg:bg-brand-secondary text-[var(--dnh-text-on-brand)]"
     >
       {hasMobileCrop && (
         <link
@@ -106,7 +102,7 @@ export function HomeHero({ locale }: { locale: SiteLocale }) {
         "
       >
         {desktopImage && (
-          <picture className="absolute inset-0 block h-full w-full">
+          <picture className="absolute inset-0 block lg:top-16 lg:[mask-image:linear-gradient(to_bottom,transparent,black_1.5rem)]">
             {hasMobileCrop && <source media="(width < 768px)" srcSet={mobileSource} />}
             <img {...desktopImage} alt={hero.media.alt} />
           </picture>
